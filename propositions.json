@@ -1,5 +1,18 @@
 [
   {
+    "id": "1795996535629",
+    "customerName": "Karine",
+    "proposalNumber": "2026-004",
+    "slug": "Karine2026-004",
+    "htmlFilename": "Karine2026-004.html",
+    "pdfFilename": "Karine2026-004.pdf",
+    "pdfUrl": "https://laboitenoire.ca/soumissions/Karine2026-004.pdf",
+    "logoUrl": "https://laboitenoire.ca/boitenoire.png",
+    "livePageUrl": "https://laboitenoire.ca/Karine2026-004.html",
+    "pushedToGitHub": true,
+    "createdAt": "2026-11-29"
+  },
+  {
     "id": "1795995913386",
     "customerName": "KARO",
     "proposalNumber": "2026-643",
