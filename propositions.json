@@ -1,5 +1,18 @@
 [
   {
+    "id": "1795995913386",
+    "customerName": "KARO",
+    "proposalNumber": "2026-643",
+    "slug": "KARO2026-643",
+    "htmlFilename": "KARO2026-643.html",
+    "pdfFilename": "KARO2026-643.pdf",
+    "pdfUrl": "https://laboitenoire.ca/soumissions/KARO2026-643.pdf",
+    "logoUrl": "https://laboitenoire.ca/boitenoire.png",
+    "livePageUrl": "https://laboitenoire.ca/KARO2026-643.html",
+    "pushedToGitHub": true,
+    "createdAt": "2026-11-29"
+  },
+  {
     "id": "1795995345490",
     "customerName": "Matante",
     "proposalNumber": "2026-476",
