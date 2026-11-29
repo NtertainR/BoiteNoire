@@ -1,5 +1,18 @@
 [
   {
+    "id": "1795995345490",
+    "customerName": "Matante",
+    "proposalNumber": "2026-476",
+    "slug": "Matante2026-476",
+    "htmlFilename": "Matante2026-476.html",
+    "pdfFilename": "Matante2026-476.pdf",
+    "pdfUrl": "https://laboitenoire.ca/soumissions/Matante2026-476.pdf",
+    "logoUrl": "https://laboitenoire.ca/boitenoire.png",
+    "livePageUrl": "https://laboitenoire.ca/Matante2026-476.html",
+    "pushedToGitHub": true,
+    "createdAt": "2026-11-29"
+  },
+  {
     "id": "1795990633208",
     "customerName": "Tango",
     "proposalNumber": "2026-332",
