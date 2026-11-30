@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expérience Boite Noire — Soirées Immersives</title>
+    <meta name="description" content="Expérience Boite Noire propose des soirées immersives qui sortent des sentiers battus, où les participants deviennent les véritables artisans de l’événement.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        canvas: '#08080a',
+                        surface: '#0f0f13',
+                        ink: '#1a1a1a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #08080a;
+            color: #f4f4f6;
+            overflow-x: hidden;
+        }
+
+        /* Ambient spotlight background matching the 3D proposal scene */
+        .noir-backdrop {
+            background:
+                radial-gradient(circle at 50% 18%, rgba(52, 52, 68, 0.42) 0%, rgba(8, 8, 10, 0) 58%),
+                radial-gradient(circle at 80% 75%, rgba(38, 38, 50, 0.25) 0%, rgba(8, 8, 10, 0) 50%),
+                #08080a;
+        }
+
+        /* Blends solid black PNG background seamlessly into #08080a */
+        .logo-blend {
+            mix-blend-mode: lighten;
+        }
+
+        /* Subtle entrance animation */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.15s; opacity: 0; }
+        .delay-2 { animation-delay: 0.3s; opacity: 0; }
+        .delay-3 { animation-delay: 0.45s; opacity: 0; }
+    </style>
+</head>
+<body class="noir-backdrop antialiased selection:bg-white selection:text-black min-h-screen flex flex-col justify-between">
+
+    <!-- Minimal Top Bar -->
+    <header class="w-full max-w-5xl mx-auto px-6 pt-8 pb-4 flex items-center justify-between">
+        <span class="text-[10px] uppercase tracking-[0.3em] text-white/40">Expérience Immersive</span>
+        <a href="#contact" class="text-[11px] uppercase tracking-[0.22em] text-white/70 hover:text-white border border-white/15 hover:border-white/40 px-4 py-2 rounded-full transition-all">
+            Contact
+        </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="w-full max-w-5xl mx-auto px-6 py-12 md:py-20 space-y-24 md:space-y-32">
+
+        <!-- HERO SECTION -->
+        <section class="flex flex-col items-center text-center animate-fade-up">
+            <div class="relative mb-10">
+                <!-- Subtle ambient halo behind the logo -->
+                <div class="absolute -inset-6 bg-white/[0.03] blur-2xl rounded-full pointer-events-none"></div>
+                <img 
+                    src="./boitenoire.png" 
+                    alt="Expérience Boite Noire" 
+                    class="relative w-64 sm:w-80 md:w-96 h-auto object-contain logo-blend mx-auto"
+                >
+            </div>
+
+            <p class="font-serif italic text-lg sm:text-xl md:text-2xl text-white/75 max-w-xl leading-relaxed">
+                Là où les participants deviennent les véritables artisans de l’événement.
+            </p>
+
+            <div class="mt-12 w-px h-16 bg-gradient-to-b from-white/30 to-transparent"></div>
+        </section>
+
+        <!-- EDITORIAL SECTIONS: ADN & SORTIR DU CADRE -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+
+            <!-- Card 1: ADN -->
+            <article class="animate-fade-up delay-1 bg-surface/80 border border-white/[0.08] rounded-2xl p-8 sm:p-10 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] flex flex-col">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-white"></span>
+                    <h2 class="text-xs uppercase tracking-[0.32em] text-white/60 font-semibold">ADN</h2>
+                </div>
+
+                <h3 class="font-serif text-2xl sm:text-3xl text-white mb-6 leading-snug">
+                    Une aventure humaine unique et vivante.
+                </h3>
+
+                <p class="text-sm sm:text-base text-gray-300/90 leading-relaxed font-light mb-5">
+                    Expérience Boite Noire propose des soirées immersives qui sortent des sentiers battus, où les participants deviennent les véritables artisans de l’événement. Chaque concept part d’une structure, mais est conçu pour s’adapter aux gens présents, à leurs actions et à leurs paroles, créant ainsi une expérience unique et vivante.
+                </p>
+
+                <p class="text-sm sm:text-base text-gray-300/90 leading-relaxed font-light mt-auto pt-4 border-t border-white/[0.06]">
+                    L’objectif est simple : susciter des émotions, provoquer des rires, surprendre, et surtout, faire sortir les participants de leur zone de confort. Qu’il s’agisse d’un anniversaire, d’un événement privé ou d’une célébration entre amis, Expérience Boite Noire transforme chaque instant en une aventure humaine mémorable.
+                </p>
+            </article>
+
+            <!-- Card 2: SORTIR DU CADRE -->
+            <article class="animate-fade-up delay-2 bg-surface/80 border border-white/[0.08] rounded-2xl p-8 sm:p-10 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] flex flex-col">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-white/50"></span>
+                    <h2 class="text-xs uppercase tracking-[0.32em] text-white/60 font-semibold">Sortir du cadre</h2>
+                </div>
+
+                <h3 class="font-serif text-2xl sm:text-3xl text-white mb-6 leading-snug">
+                    Des soirées vécues pleinement, loin de l’ordinaire.
+                </h3>
+
+                <p class="text-sm sm:text-base text-gray-300/90 leading-relaxed font-light mb-5">
+                    L’idée est née d’un constat simple fait par Caroline : les fêtes d’anniversaire traditionnelles au restaurant manquaient de magie et de spontanéité. Les conversations limitées aux voisins de table, les échanges rapides entre deux services, les soirées qui se terminent trop tôt, les cadeaux à peine ouverts… Au final, ce qu’il reste, c’est souvent un souvenir flou d’une soirée qui a filé trop vite, ressemblant plus à une réunion sociale qu’à un événement spécial.
+                </p>
+
+                <p class="text-sm sm:text-base text-gray-300/90 leading-relaxed font-light mt-auto pt-4 border-t border-white/[0.06]">
+                    Caroline a alors voulu créer des moments marquants, où les gens rient, bougent, improvisent et vivent intensément. Des soirées dont on se souvient encore des années plus tard, avec un sourire, parce qu’elles ont été vécues pleinement, hors du cadre habituel.
+                </p>
+            </article>
+
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="animate-fade-up delay-3">
+            <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent p-10 sm:p-14 text-center">
+                <span class="text-[10px] uppercase tracking-[0.32em] text-white/45 block mb-3">Créer votre soirée</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-white mb-4">Prêt à ouvrir la Boite Noire ?</h2>
+                <p class="text-sm sm:text-base text-gray-400 max-w-md mx-auto mb-8 font-light">
+                    Pour imaginer votre prochain événement privé, anniversaire ou célébration sur mesure, écrivez-nous directement.
+                </p>
+
+                <div class="space-y-4">
+                    <p class="text-sm uppercase tracking-[0.2em] text-white/85 font-medium">
+                        Caroline Lefebvre
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+                        <a 
+                            href="mailto:caroline@laboitenoire.ca" 
+                            class="inline-flex items-center gap-3 px-7 py-3.5 rounded-xl bg-white text-ink text-xs uppercase tracking-[0.2em] font-semibold hover:bg-gray-200 transition-all shadow-[0_15px_30px_-10px_rgba(255,255,255,0.2)]"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>caroline@laboitenoire.ca</span>
+                        </a>
+
+                        <button 
+                            type="button" 
+                            id="copy-email-btn"
+                            class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-white/15 hover:border-white/40 text-xs uppercase tracking-[0.18em] text-white/75 hover:text-white transition-all cursor-pointer"
+                        >
+                            <span id="copy-label">Copier le courriel</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-5xl mx-auto px-6 py-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/35 uppercase tracking-[0.2em]">
+        <span>© <span id="year"></span> Expérience Boite Noire</span>
+        <span>Tous droits réservés</span>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const copyBtn = document.getElementById('copy-email-btn');
+        const copyLabel = document.getElementById('copy-label');
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText('caroline@laboitenoire.ca');
+            copyLabel.textContent = 'Courriel copié ✓';
+            setTimeout(() => {
+                copyLabel.textContent = 'Copier le courriel';
+            }, 2200);
+        });
+    </script>
+</body>
+</html>
