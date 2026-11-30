@@ -1,5 +1,44 @@
 [
   {
+    "id": "1795996535629",
+    "customerName": "Karine",
+    "proposalNumber": "2026-004",
+    "slug": "Karine2026-004",
+    "htmlFilename": "Karine2026-004.html",
+    "pdfFilename": "Karine2026-004.pdf",
+    "pdfUrl": "https://laboitenoire.ca/soumissions/Karine2026-004.pdf",
+    "logoUrl": "https://laboitenoire.ca/boitenoire.png",
+    "livePageUrl": "https://laboitenoire.ca/Karine2026-004.html",
+    "pushedToGitHub": true,
+    "createdAt": "2026-11-29"
+  },
+  {
+    "id": "1795995913386",
+    "customerName": "KARO",
+    "proposalNumber": "2026-643",
+    "slug": "KARO2026-643",
+    "htmlFilename": "KARO2026-643.html",
+    "pdfFilename": "KARO2026-643.pdf",
+    "pdfUrl": "https://laboitenoire.ca/soumissions/KARO2026-643.pdf",
+    "logoUrl": "https://laboitenoire.ca/boitenoire.png",
+    "livePageUrl": "https://laboitenoire.ca/KARO2026-643.html",
+    "pushedToGitHub": true,
+    "createdAt": "2026-11-29"
+  },
+  {
+    "id": "1795995345490",
+    "customerName": "Matante",
+    "proposalNumber": "2026-476",
+    "slug": "Matante2026-476",
+    "htmlFilename": "Matante2026-476.html",
+    "pdfFilename": "Matante2026-476.pdf",
+    "pdfUrl": "https://laboitenoire.ca/soumissions/Matante2026-476.pdf",
+    "logoUrl": "https://laboitenoire.ca/boitenoire.png",
+    "livePageUrl": "https://laboitenoire.ca/Matante2026-476.html",
+    "pushedToGitHub": true,
+    "createdAt": "2026-11-29"
+  },
+  {
     "id": "1795990633208",
     "customerName": "Tango",
     "proposalNumber": "2026-332",
