@@ -279,7 +279,7 @@
         document.addEventListener('DOMContentLoaded', () => {
 
             // FRONT-END PASSWORD GATE (temporary deterrent only; not real access control).
-            const GENERATOR_PASSWORD_SHA256 = '6ffb5f448f37df5908b1760e15afa1ab273b522907929dc0c61ad9ec379dc33b';
+            const GENERATOR_PASSWORD_SHA256 = 'e52dc8e7af536a024acc698b887067b712670832e8a09e45c6cfa3ad481b8e04';
             const accessGate = document.getElementById('access-gate');
             const accessForm = document.getElementById('access-form');
             const accessPassword = document.getElementById('access-password');
@@ -1156,7 +1156,7 @@
 
         <main id="slider-container">
             <div id="loading-indicator" class="absolute inset-0 flex items-center justify-center z-50 text-white font-sans uppercase tracking-[0.3em] text-sm opacity-100 transition-opacity duration-500">
-                <div class="animate-pulse">Loading Document...</div>
+                <div class="animate-pulse">Chargement du document...</div>
             </div>
         </main>
     </div>
@@ -1336,28 +1336,17 @@
                 sliderHTML += \`
                     <section class="slide">
                         <div class="slide-inner page-content p-8 md:p-12 flex flex-col bg-ink text-paper relative overflow-hidden" data-state="bottom">
-                            <header class="w-full border-b border-gray-700 pb-4 flex justify-between items-center relative z-10">
-                                <span class="font-sans uppercase text-xs font-semibold tracking-widest text-gray-400">\${CONFIG.customerName}</span>
-                                <span class="font-sans uppercase text-xs font-semibold tracking-widest text-gray-400">#\${CONFIG.proposalNumber}</span>
-                            </header>
-                            
+
                             <div class="flex-grow flex flex-col justify-center items-center text-center relative z-10">
-                                <img src="\${CONFIG.logoUrl}" class="w-20 h-20 mb-8 object-contain" alt="Brand Logo">
-                                <h2 class="font-serif text-3xl md:text-5xl font-bold mb-4 text-white">Presentation Complete</h2>
-                                <p class="font-sans text-sm md:text-base text-gray-400 mb-10 max-w-sm">The document assembly sequence has concluded. You may now download the source PDF file.</p>
-                                
+                                <img src="\${CONFIG.logoUrl}" class="w-40 h-40 mb-8 object-contain" alt="Brand Logo">                                
                                 <button id="download-pdf-btn" type="button" class="group relative px-8 py-4 rounded-lg bg-white text-ink font-sans uppercase tracking-[0.2em] text-xs font-bold transition-all hover:bg-gray-200 hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-3 w-full max-w-xs shadow-[0_15px_30px_-10px_rgba(255,255,255,0.2)] cursor-pointer">
-                                    <span>Download PDF</span>
+                                    <span>Télécharger le PDF</span>
                                     <svg class="w-4 h-4 transition-transform group-hover:translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                                     </svg>
                                 </button>
                             </div>
                             
-                            <footer class="mt-auto w-full border-t border-gray-700 pt-6 flex justify-between items-end relative z-10">
-                                <div class="font-sans uppercase text-[9px] tracking-widest text-gray-500">System Authorized</div>
-                                <div class="text-right text-[10px] font-sans text-gray-500">FIN</div>
-                            </footer>
                         </div>
                     </section>
                 \`;
