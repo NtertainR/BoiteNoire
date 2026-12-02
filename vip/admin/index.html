@@ -309,6 +309,32 @@
                 padding: 17px;
             }
         }
+        /* Correction du contraste des boutons de navigation */
+        .tab {
+            background-color: #f1f3f5 !important;
+            color: #252525 !important;
+            border: 1px solid #d1d5db !important;
+            font-weight: 600 !important;
+        }
+
+        .tab:hover {
+            background-color: #e2e6ea !important;
+            color: #111111 !important;
+        }
+
+        .tab.active,
+        .tab.selected,
+        .tab[aria-selected="true"] {
+            background-color: #252525 !important;
+            color: #ffffff !important;
+            border-color: #252525 !important;
+        }
+
+        /* Garantir le contraste du texte et des icônes */
+        .tab svg {
+            color: inherit !important;
+            stroke: currentColor !important;
+        }
     </style>
 </head>
 
