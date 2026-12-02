@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Administration VIP | Boîte Noire</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #20242b;
+            --muted: #68717d;
+            --line: #dfe3e8;
+            --paper: #fff;
+            --canvas: #f4f6f8;
+            --accent: #20242b;
+            --good: #176b45;
+            --bad: #a12d2d;
+            --soft: #edf0f3;
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--canvas);
+            color: var(--ink);
+            font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        header {
+            background: #171a1f;
+            color: #fff;
+            padding: 24px max(20px, calc((100% - 1120px)/2));
+        }
+
+        header .eyebrow {
+            color: #c4cbd3;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            font-size: 11px;
+        }
+
+        header h1 {
+            margin: 5px 0 0;
+            font-size: 26px;
+            font-weight: 650;
+        }
+
+        main {
+            max-width: 1120px;
+            margin: 28px auto;
+            padding: 0 18px 50px;
+        }
+
+        .topline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .topline p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .status {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .tab {
+            border: 1px solid var(--line);
+            background: #fff;
+            border-radius: 999px;
+            padding: 9px 15px;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .tab[aria-selected="true"] {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .panel {
+            display: none;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: 0 2px 8px #11111108;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        h2 {
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+
+        h3 {
+            margin: 22px 0 8px;
+            font-size: 16px;
+        }
+
+        .intro {
+            margin: 0 0 18px;
+            color: var(--muted);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: 12px 0;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        input[type="password"],
+        input[type="text"],
+        input[type="file"] {
+            width: 100%;
+            border: 1px solid #cbd1d8;
+            border-radius: 8px;
+            padding: 11px 12px;
+            background: #fff;
+            font: inherit;
+        }
+
+        input[type="file"] {
+            padding: 9px;
+        }
+
+        button,
+        .button {
+            border: 0;
+            border-radius: 8px;
+            background: var(--accent);
+            color: #fff;
+            padding: 10px 15px;
+            font: 600 14px system-ui, sans-serif;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        button.secondary {
+            background: var(--soft);
+            color: var(--ink);
+            border: 1px solid var(--line);
+        }
+
+        button:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 14px;
+        }
+
+        .notice {
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: #f0f3f6;
+            color: #3f4853;
+            margin: 14px 0;
+            font-size: 13px;
+        }
+
+        .notice.good {
+            background: #eaf5ef;
+            color: var(--good);
+        }
+
+        .notice.bad {
+            background: #fbefef;
+            color: var(--bad);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .stat {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 14px;
+            background: #fff;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 25px;
+            line-height: 1.2;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .table-wrap {
+            overflow: auto;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            margin-top: 14px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 650px;
+            font-size: 13px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+
+        th {
+            background: #f7f8fa;
+            font-weight: 650;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .small {
+            font-size: 12px;
+        }
+
+        code {
+            background: #f0f2f4;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        @media(max-width:720px) {
+            header {
+                padding: 20px;
+            }
+
+            main {
+                margin: 18px auto;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .panel {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="eyebrow">Boîte Noire · Gestion des invitations</div>
+        <h1>Administration VIP</h1>
+    </header>
+    <main>
+        <div class="topline">
+            <p>Événement : <strong>Visite VIP · 8 décembre 2026</strong></p>
+            <div class="status" id="connectionStatus">Clé d'administration requise</div>
+        </div>
+
+        <section class="panel active" id="accessPanel">
+            <h2>Accès administrateur</h2>
+            <p class="intro">Entre la clé d'administration configurée dans les secrets du Worker Cloudflare.</p>
+            <div class="field">
+                <label for="adminKey">Clé d'administration</label>
+                <input id="adminKey" type="password" autocomplete="off" placeholder="ADMIN_API_KEY">
+            </div>
+            <div class="actions">
+                <button id="connectBtn">Vérifier la clé</button>
+                <button class="secondary" id="clearKeyBtn" type="button">Effacer</button>
+            </div>
+            <div id="accessMessage" class="notice hidden" role="status"></div>
+            <p class="small muted">La clé reste uniquement en mémoire dans cette page. Elle n'est pas enregistrée dans
+                le navigateur.</p>
+        </section>
+
+        <div id="adminArea" class="hidden">
+            <nav class="tabs" aria-label="Sections d'administration">
+                <button class="tab" data-tab="import" aria-selected="true">1. Importer les contacts</button>
+                <button class="tab" data-tab="responses" aria-selected="false">2. Réponses VIP</button>
+                <button class="tab" data-tab="export" aria-selected="false">3. Exporter</button>
+            </nav>
+
+            <section class="panel active" id="tab-import">
+                <h2>Importer les contacts Cyberimpact</h2>
+                <p class="intro">Sélectionne le fichier CSV exporté de Cyberimpact. Le fichier est lu dans ton
+                    navigateur et seuls le nom complet et le courriel sont transmis au Worker.</p>
+                <div class="notice">Format attendu : séparateur virgule, guillemet double comme délimiteur de texte,
+                    colonnes <code>Courriel</code>, <code>Prénom</code> et <code>Nom</code>. L'encodage UTF-8 est
+                    recommandé.</div>
+                <div class="field">
+                    <label for="csvFile">Fichier CSV Cyberimpact</label>
+                    <input id="csvFile" type="file" accept=".csv,text/csv">
+                </div>
+                <div id="importMessage" class="notice hidden" role="status"></div>
+                <div id="previewArea" class="hidden">
+                    <div class="stats">
+                        <div class="stat"><strong id="countTotal">0</strong><span>Lignes lues</span></div>
+                        <div class="stat"><strong id="countValid">0</strong><span>Contacts valides</span></div>
+                        <div class="stat"><strong id="countDuplicate">0</strong><span>Doublons ignorés</span></div>
+                        <div class="stat"><strong id="countInvalid">0</strong><span>Lignes à corriger</span></div>
+                    </div>
+                    <h3>Aperçu avant importation</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nom complet</th>
+                                    <th>Courriel</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody id="previewBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="small muted" id="previewNote"></p>
+                    <div class="actions">
+                        <button id="importBtn" disabled>Importer les contacts valides</button>
+                        <button class="secondary" id="cancelImportBtn" type="button">Annuler</button>
+                    </div>
+                </div>
+                <div id="importResult" class="notice hidden" role="status"></div>
+            </section>
+
+            <section class="panel" id="tab-responses">
+                <h2>Réponses des invités</h2>
+                <p class="intro">Les données sont récupérées depuis l'export sécurisé du Worker.</p>
+                <div class="actions"><button id="refreshBtn">Actualiser les réponses</button></div>
+                <div id="responseMessage" class="notice hidden" role="status"></div>
+                <div class="stats">
+                    <div class="stat"><strong id="rTotal">0</strong><span>Invités importés</span></div>
+                    <div class="stat"><strong id="rYes">0</strong><span>Présences confirmées</span></div>
+                    <div class="stat"><strong id="rNo">0</strong><span>Absences</span></div>
+                    <div class="stat"><strong id="rPending">0</strong><span>Sans réponse</span></div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Courriel</th>
+                                <th>Réponse</th>
+                                <th>Documentation</th>
+                                <th>Visite privée</th>
+                                <th>Groupe Cyberimpact</th>
+                            </tr>
+                        </thead>
+                        <tbody id="responseBody">
+                            <tr>
+                                <td colspan="6" class="muted">Clique sur « Actualiser les réponses ».</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel" id="tab-export">
+                <h2>Exporter les résultats</h2>
+                <p class="intro">Télécharge les réponses au format CSV pour mettre à jour les groupes de contacts dans
+                    Cyberimpact.</p>
+                <div class="notice">L'export utilise les groupes <strong>VIP Confirmé</strong> et <strong>VIP
+                        NON-PRÉSENT</strong> retournés par le Worker. Les contacts sans réponse restent identifiés comme
+                    étant en attente.</div>
+                <div class="actions">
+                    <button id="downloadExportBtn">Télécharger le CSV des réponses</button>
+                </div>
+                <div id="exportMessage" class="notice hidden" role="status"></div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        (() => {
+            "use strict";
+            const API = "https://boitenoire-vip-api.michel-coderre.workers.dev";
+            let adminKey = "";
+            let parsedGuests = [];
+
+            const $ = (id) => document.getElementById(id);
+            function message(id, text, type) {
+                const el = $(id);
+                el.textContent = text;
+                el.className = "notice" + (type ? " " + type : "");
+                el.classList.remove("hidden");
+            }
+            function hide(id) { $(id).classList.add("hidden"); }
+            function escapeHtml(value) {
+                return String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+            }
+            async function api(path, options = {}) {
+                const headers = new Headers(options.headers || {});
+                headers.set("Authorization", "Bearer " + adminKey);
+                if (options.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
+                const response = await fetch(API + path, { ...options, headers });
+                const contentType = response.headers.get("content-type") || "";
+                const body = contentType.includes("application/json") ? await response.json() : await response.text();
+                if (!response.ok) {
+                    const detail = typeof body === "string" ? body : (body.error || body.message || JSON.stringify(body));
+                    throw new Error("Erreur " + response.status + " : " + detail);
+                }
+                return body;
+            }
+            function parseCsv(text) {
+                text = text.replace(/^\uFEFF/, "");
+                const rows = [];
+                let row = [], field = "", quoted = false;
+                for (let i = 0; i < text.length; i++) {
+                    const c = text[i], next = text[i + 1];
+                    if (quoted) {
+                        if (c === '"' && next === '"') { field += '"'; i++; }
+                        else if (c === '"') quoted = false;
+                        else field += c;
+                    } else {
+                        if (c === '"' && field.length === 0) quoted = true;
+                        else if (c === ",") { row.push(field); field = ""; }
+                        else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+                        else if (c !== "\r") field += c;
+                    }
+                }
+                row.push(field);
+                if (row.some(v => v.length) || !rows.length) rows.push(row);
+                return rows.filter(r => r.some(v => String(v).trim() !== ""));
+            }
+            function normalizeHeader(s) {
+                return String(s || "").replace(/^\uFEFF/, "").trim().toLocaleLowerCase("fr")
+                    .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            }
+            function findColumn(headers, wanted) {
+                const target = normalizeHeader(wanted);
+                return headers.findIndex(h => normalizeHeader(h) === target);
+            }
+            function validEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+            function csvCell(value) {
+                const s = String(value ?? "");
+                return '"' + s.replace(/"/g, '""') + '"';
+            }
+            function downloadCsv(filename, rows) {
+                const csv = "\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\r\n");
+                const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url; a.download = filename; a.click();
+                URL.revokeObjectURL(url);
+            }
+
+            $("connectBtn").addEventListener("click", async () => {
+                const candidate = $("adminKey").value.trim();
+                if (!candidate) return message("accessMessage", "Entre la clé d'administration.", "bad");
+                adminKey = candidate;
+                $("connectBtn").disabled = true;
+                try {
+                    const health = await fetch(API + "/health");
+                    if (!health.ok) throw new Error("Le Worker ne répond pas correctement.");
+                    // Test the protected endpoint without changing any data.
+                    await api("/api/admin/export");
+                    $("adminArea").classList.remove("hidden");
+                    $("accessPanel").classList.add("hidden");
+                    $("connectionStatus").textContent = "Connecté au service VIP";
+                    $("adminKey").value = "";
+                } catch (err) {
+                    adminKey = "";
+                    message("accessMessage", err.message || "Impossible de vérifier la clé.", "bad");
+                } finally { $("connectBtn").disabled = false; }
+            });
+            $("clearKeyBtn").addEventListener("click", () => { $("adminKey").value = ""; adminKey = ""; hide("accessMessage"); });
+
+            document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
+                document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+                document.querySelectorAll("main .panel[id^='tab-']").forEach(p => p.classList.toggle("active", p.id === "tab-" + btn.dataset.tab));
+            }));
+
+            $("csvFile").addEventListener("change", async (event) => {
+                hide("importMessage"); hide("importResult"); $("previewArea").classList.add("hidden");
+                const file = event.target.files[0];
+                if (!file) return;
+                try {
+                    const rows = parseCsv(await file.text());
+                    if (rows.length < 2) throw new Error("Le fichier ne contient aucune ligne de contact.");
+                    const headers = rows[0];
+                    const emailIndex = findColumn(headers, "Courriel");
+                    const firstIndex = findColumn(headers, "Prénom");
+                    const lastIndex = findColumn(headers, "Nom");
+                    if ([emailIndex, firstIndex, lastIndex].some(i => i < 0)) {
+                        throw new Error("Colonnes requises introuvables. Il faut exactement les en-têtes Courriel, Prénom et Nom.");
+                    }
+                    const seen = new Set();
+                    let duplicates = 0, invalid = 0;
+                    parsedGuests = rows.slice(1).map((r, index) => {
+                        const email = String(r[emailIndex] || "").trim().toLowerCase();
+                        const first = String(r[firstIndex] || "").trim();
+                        const last = String(r[lastIndex] || "").trim();
+                        const full_name = [first, last].filter(Boolean).join(" ").trim();
+                        let status = "Prêt à importer";
+                        if (!validEmail(email) || full_name.length < 2) { invalid++; status = "À corriger : nom ou courriel invalide"; }
+                        else if (seen.has(email)) { duplicates++; status = "Doublon dans le fichier"; }
+                        else seen.add(email);
+                        return { full_name, email, _status: status, _line: index + 2 };
+                    });
+                    const valid = parsedGuests.filter(g => g._status === "Prêt à importer");
+                    $("countTotal").textContent = rows.length - 1;
+                    $("countValid").textContent = valid.length;
+                    $("countDuplicate").textContent = duplicates;
+                    $("countInvalid").textContent = invalid;
+                    $("previewBody").innerHTML = parsedGuests.slice(0, 100).map(g =>
+                        `<tr><td>${escapeHtml(g.full_name)}</td><td>${escapeHtml(g.email)}</td><td>${escapeHtml(g._status)}</td></tr>`
+                    ).join("");
+                    $("previewNote").textContent = parsedGuests.length > 100
+                        ? "Aperçu limité aux 100 premières lignes. Toutes les lignes valides seront importées."
+                        : "Les doublons présents dans le fichier et les lignes invalides seront exclus.";
+                    $("importBtn").disabled = valid.length === 0;
+                    $("previewArea").classList.remove("hidden");
+                    message("importMessage", "Fichier lu avec succès : " + file.name, "good");
+                } catch (err) {
+                    parsedGuests = [];
+                    message("importMessage", err.message || "Impossible de lire le fichier CSV.", "bad");
+                }
+            });
+
+            $("cancelImportBtn").addEventListener("click", () => {
+                parsedGuests = []; $("csvFile").value = ""; $("previewArea").classList.add("hidden"); hide("importMessage"); hide("importResult");
+            });
+
+            $("importBtn").addEventListener("click", async () => {
+                const guests = parsedGuests.filter(g => g._status === "Prêt à importer").map(({ full_name, email }) => ({ full_name, email }));
+                if (!guests.length) return;
+                $("importBtn").disabled = true;
+                message("importResult", "Importation en cours…", "");
+                try {
+                    const result = await api("/api/admin/import", { method: "POST", body: JSON.stringify({ guests }) });
+                    const pretty = typeof result === "string" ? result : JSON.stringify(result, null, 2);
+                    message("importResult", "Le Worker a accepté la demande d'importation. Réponse du serveur : " + pretty, "good");
+                    $("refreshBtn").click();
+                } catch (err) {
+                    message("importResult", err.message || "L'importation a échoué.", "bad");
+                    $("importBtn").disabled = false;
+                }
+            });
+
+            function parseExportCsv(text) {
+                const rows = parseCsv(text);
+                if (!rows.length) return [];
+                const headers = rows[0].map(normalizeHeader);
+                return rows.slice(1).map(row => {
+                    const obj = {};
+                    headers.forEach((h, i) => obj[h] = row[i] ?? "");
+                    return obj;
+                });
+            }
+            function pick(obj, names) {
+                for (const name of names) if (obj[name] !== undefined) return obj[name];
+                return "";
+            }
+            $("refreshBtn").addEventListener("click", async () => {
+                $("refreshBtn").disabled = true;
+                try {
+                    const csv = await api("/api/admin/export");
+                    const records = parseExportCsv(String(csv));
+                    const yes = records.filter(r => String(pick(r, ["attendance", "presence", "reponse"])).toLowerCase() === "yes").length;
+                    const no = records.filter(r => String(pick(r, ["attendance", "presence", "reponse"])).toLowerCase() === "no").length;
+                    $("rTotal").textContent = records.length;
+                    $("rYes").textContent = yes;
+                    $("rNo").textContent = no;
+                    $("rPending").textContent = Math.max(0, records.length - yes - no);
+                    $("responseBody").innerHTML = records.map(r => {
+                        const attendance = pick(r, ["attendance", "presence", "reponse"]);
+                        return `<tr>
+          <td>${escapeHtml(pick(r, ["name", "full_name", "nom"]))}</td>
+          <td>${escapeHtml(pick(r, ["email", "courriel"]))}</td>
+          <td>${attendance === "yes" ? "Présent" : attendance === "no" ? "Absent" : "En attente"}</td>
+          <td>${String(pick(r, ["documentation", "wants_documentation"])) === "1" ? "Oui" : "Non"}</td>
+          <td>${String(pick(r, ["private_visit", "wants_private_visit"])) === "1" ? "Oui" : "Non"}</td>
+          <td>${escapeHtml(pick(r, ["cyberimpact_group", "group"]))}</td>
+        </tr>`;
+                    }).join("") || '<tr><td colspan="6" class="muted">Aucun contact trouvé.</td></tr>';
+                    message("responseMessage", "Données actualisées : " + records.length + " contact(s).", "good");
+                } catch (err) {
+                    message("responseMessage", err.message || "Impossible de récupérer les réponses.", "bad");
+                } finally { $("refreshBtn").disabled = false; }
+            });
+
+            $("downloadExportBtn").addEventListener("click", async () => {
+                $("downloadExportBtn").disabled = true;
+                try {
+                    const response = await fetch(API + "/api/admin/export", { headers: { Authorization: "Bearer " + adminKey } });
+                    if (!response.ok) throw new Error("Erreur " + response.status + " lors de l'export.");
+                    const blob = await response.blob();
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url; a.download = "boitenoire-vip-reponses.csv"; a.click();
+                    URL.revokeObjectURL(url);
+                    message("exportMessage", "Le fichier CSV a été téléchargé.", "good");
+                } catch (err) {
+                    message("exportMessage", err.message || "L'export a échoué.", "bad");
+                } finally { $("downloadExportBtn").disabled = false; }
+            });
+        })();
+    </script>
+</body>
+
+</html>
