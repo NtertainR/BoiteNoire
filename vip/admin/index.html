@@ -411,6 +411,18 @@
                     </div>
                 </div>
                 <div id="importResult" class="notice hidden" role="status"></div>
+                
+                <div id="cyberImpactExport" class="hidden">
+                    <div class="notice good">
+                        Les codes individuels ont été récupérés avec succès.
+                        Le fichier contient uniquement les courriels et les codes, sans URL.
+                    </div>
+                    <div class="actions">
+                        <button id="downloadTokensBtn" type="button">
+                            Télécharger le CSV des codes pour CyberImpact
+                        </button>
+                    </div>
+                </div>
             </section>
 
             <section class="panel" id="tab-responses">
@@ -466,6 +478,7 @@
             const API = "https://boitenoire-vip-api.michel-coderre.workers.dev";
             let adminKey = "";
             let parsedGuests = [];
+            let cyberImpactRows = [];
 
             const $ = (id) => document.getElementById(id);
             function message(id, text, type) {
@@ -614,19 +627,86 @@
             });
 
             $("importBtn").addEventListener("click", async () => {
-                const guests = parsedGuests.filter(g => g._status === "Prêt à importer").map(({ full_name, email }) => ({ full_name, email }));
+                const guests = parsedGuests
+                    .filter(g => g._status === "Prêt à importer")
+                    .map(({ full_name, email }) => ({ full_name, email }));
+
                 if (!guests.length) return;
+
                 $("importBtn").disabled = true;
+                $("cyberImpactExport").classList.add("hidden");
+                cyberImpactRows = [];
+
                 message("importResult", "Importation en cours…", "");
+
                 try {
-                    const result = await api("/api/admin/import", { method: "POST", body: JSON.stringify({ guests }) });
-                    const pretty = typeof result === "string" ? result : JSON.stringify(result, null, 2);
-                    message("importResult", "Le Worker a accepté la demande d'importation. Réponse du serveur : " + pretty, "good");
+                    const result = await api("/api/admin/import", {
+                        method: "POST",
+                        body: JSON.stringify({ guests })
+                    });
+
+                    if (!result || !Array.isArray(result.guests)) {
+                        throw new Error("Le Worker n'a pas retourné la liste des invitations.");
+                    }
+
+                    const successfulGuests = result.guests.filter(g =>
+                        g.success === true &&
+                        g.email &&
+                        g.invitation_link
+                    );
+
+                    cyberImpactRows = [["Courriel", "Entreprise"]];
+
+                    successfulGuests.forEach(guest => {
+                        const invitationUrl = new URL(guest.invitation_link);
+                        const token = invitationUrl.hash.substring(1);
+
+                        if (token) {
+                            cyberImpactRows.push([
+                                guest.email,
+                                token
+                            ]);
+                        }
+                    });
+
+                    if (cyberImpactRows.length > 1) {
+                        $("cyberImpactExport").classList.remove("hidden");
+                        message(
+                            "importResult",
+                            "Importation terminée : " +
+                            (result.imported || successfulGuests.length) +
+                            " contact(s) importé(s). " +
+                            (cyberImpactRows.length - 1) +
+                            " code(s) individuel(s) prêt(s) pour CyberImpact.",
+                            "good"
+                        );
+                    } else {
+                        message(
+                            "importResult",
+                            "Importation acceptée, mais aucun code individuel valide n'a été retourné.",
+                            "bad"
+                        );
+                    }
+
                     $("refreshBtn").click();
+
                 } catch (err) {
-                    message("importResult", err.message || "L'importation a échoué.", "bad");
+                    message(
+                        "importResult",
+                        err.message || "L'importation a échoué.",
+                        "bad"
+                    );
                     $("importBtn").disabled = false;
                 }
+            });
+
+            $("downloadTokensBtn").addEventListener("click", () => {
+                if (cyberImpactRows.length <= 1) return;
+
+                downloadCsv(
+                    "boitenoire-vip-codes-cyberimpact.csv",
+                    cyberImpactRows
+                );
             });
 
             function parseExportCsv(text) {
