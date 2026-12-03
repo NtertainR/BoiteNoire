@@ -721,9 +721,18 @@
                 });
             }
             function pick(obj, names) {
-                for (const name of names) if (obj[name] !== undefined) return obj[name];
+                for (const name of names) {
+                    const key = normalizeHeader(name);
+                    if (obj[key] !== undefined) return obj[key];
+                }
                 return "";
             }
+
+            function isYes(value) {
+                const normalized = String(value ?? "").trim().toLocaleLowerCase("fr");
+                return ["1", "true", "yes", "oui"].includes(normalized);
+            }
+
             $("refreshBtn").addEventListener("click", async () => {
                 $("refreshBtn").disabled = true;
                 try {
@@ -738,12 +747,13 @@
                     $("responseBody").innerHTML = records.map(r => {
                         const attendance = pick(r, ["attendance", "presence", "reponse"]);
                         return `<tr>
-          <td>${escapeHtml(pick(r, ["name", "full_name", "nom"]))}</td>
-          <td>${escapeHtml(pick(r, ["email", "courriel"]))}</td>
-          <td>${attendance === "yes" ? "Présent" : attendance === "no" ? "Absent" : "En attente"}</td>
-          <td>${String(pick(r, ["documentation", "wants_documentation"])) === "1" ? "Oui" : "Non"}</td>
-          <td>${String(pick(r, ["private_visit", "wants_private_visit"])) === "1" ? "Oui" : "Non"}</td>
-          <td>${escapeHtml(pick(r, ["cyberimpact_group", "group"]))}</td>
+            <td>${escapeHtml(pick(r, ["name", "full_name", "nom"]))}</td>
+            <td>${escapeHtml(pick(r, ["email", "courriel"]))}</td>
+            <td>${attendance === "yes" ? "Présent" : attendance === "no" ? "Absent" : "En attente"}</td>
+
+            <td>${isYes(pick(r, ["documentation", "wants_documentation"])) ? "Oui" : "Non"}</td>
+            <td>${isYes(pick(r, ["visite privee", "private_visit", "wants_private_visit"])) ? "Oui" : "Non"}</td>
+            <td>${escapeHtml(pick(r, ["cyberimpact_group", "group"]))}</td>
         </tr>`;
                     }).join("") || '<tr><td colspan="6" class="muted">Aucun contact trouvé.</td></tr>';
                     message("responseMessage", "Données actualisées : " + records.length + " contact(s).", "good");
