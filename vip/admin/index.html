@@ -336,6 +336,28 @@
             color: inherit !important;
             stroke: currentColor !important;
         }
+
+        th[data-sort] {
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        th[data-sort]::after {
+            content: " ↕";
+            color: #9aa1aa;
+            font-size: 11px;
+        }
+
+        th[data-sort][aria-sort="ascending"]::after {
+            content: " ↑";
+            color: #20242b;
+        }
+
+        th[data-sort][aria-sort="descending"]::after {
+            content: " ↓";
+            color: #20242b;
+        }
     </style>
 </head>
 
@@ -441,12 +463,12 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>Nom</th>
-                                <th>Courriel</th>
-                                <th>Réponse</th>
-                                <th>Documentation</th>
-                                <th>Visite privée</th>
-                                <th>Groupe Cyberimpact</th>
+                                <th data-sort="name">Nom</th>
+                                <th data-sort="email">Courriel</th>
+                                <th data-sort="response">Réponse</th>
+                                <th data-sort="documentation">Documentation</th>
+                                <th data-sort="private_visit">Visite privée</th>
+                                <th data-sort="group">Groupe Cyberimpact</th>
                             </tr>
                         </thead>
                         <tbody id="responseBody">
@@ -480,6 +502,9 @@
             let adminKey = "";
             let parsedGuests = [];
             let cyberImpactRows = [];
+            let responseRecords = [];
+            let responseSortKey = "name";
+            let responseSortDirection = 1;
 
             const $ = (id) => document.getElementById(id);
             function message(id, text, type) {
@@ -732,30 +757,110 @@
                 const normalized = String(value ?? "").trim().toLocaleLowerCase("fr");
                 return ["1", "true", "yes", "oui"].includes(normalized);
             }
+            function getSortValue(record, key) {
+                switch (key) {
+                    case "name":
+                        return String(pick(record, ["name", "full_name", "nom"])).toLocaleLowerCase("fr");
+
+                    case "email":
+                        return String(pick(record, ["email", "courriel"])).toLocaleLowerCase("fr");
+
+                    case "response": {
+                        const value = String(pick(record, ["attendance", "presence", "reponse"])).toLowerCase();
+                        return value === "no" ? 0 : value === "yes" ? 2 : 1;
+                    }
+
+                    case "documentation":
+                        return isYes(pick(record, ["documentation", "wants_documentation"])) ? 1 : 0;
+
+                    case "private_visit":
+                        return isYes(pick(record, ["visite privee", "private_visit", "wants_private_visit"])) ? 1 : 0;
+
+                    case "group":
+                        return String(pick(record, ["cyberimpact_group", "group"])).toLocaleLowerCase("fr");
+
+                    default:
+                        return "";
+                }
+            }
+
+            function renderResponseTable() {
+                const sortedRecords = [...responseRecords].sort((a, b) => {
+                    const valueA = getSortValue(a, responseSortKey);
+                    const valueB = getSortValue(b, responseSortKey);
+
+                    let comparison;
+
+                    if (typeof valueA === "number" && typeof valueB === "number") {
+                        comparison = valueA - valueB;
+                    } else {
+                        comparison = String(valueA).localeCompare(
+                            String(valueB),
+                            "fr",
+                            { sensitivity: "base" }
+                        );
+                    }
+
+                    return comparison * responseSortDirection;
+                });
+
+                $("responseBody").innerHTML = sortedRecords.map(r => {
+                    const attendance = pick(r, ["attendance", "presence", "reponse"]);
+
+                    return `<tr>
+            <td>${escapeHtml(pick(r, ["name", "full_name", "nom"]))}</td>
+            <td>${escapeHtml(pick(r, ["email", "courriel"]))}</td>
+            <td>${attendance === "yes" ? "Présent" : attendance === "no" ? "Absent" : "En attente"}</td>
+            <td>${isYes(pick(r, ["documentation", "wants_documentation"])) ? "Oui" : "Non"}</td>
+            <td>${isYes(pick(r, ["visite privee", "private_visit", "wants_private_visit"])) ? "Oui" : "Non"}</td>
+            <td>${escapeHtml(pick(r, ["cyberimpact_group", "group"]))}</td>
+        </tr>`;
+                }).join("") || '<tr><td colspan="6" class="muted">Aucun contact trouvé.</td></tr>';
+
+                document.querySelectorAll("#tab-responses th[data-sort]").forEach(th => {
+                    if (th.dataset.sort === responseSortKey) {
+                        th.setAttribute(
+                            "aria-sort",
+                            responseSortDirection === 1 ? "ascending" : "descending"
+                        );
+                    } else {
+                        th.removeAttribute("aria-sort");
+                    }
+                });
+            }
+
+            document.querySelectorAll("#tab-responses th[data-sort]").forEach(th => {
+                th.addEventListener("click", () => {
+                    const key = th.dataset.sort;
+
+                    if (responseSortKey === key) {
+                        responseSortDirection *= -1;
+                    } else {
+                        responseSortKey = key;
+                        responseSortDirection = 1;
+                    }
+
+                    renderResponseTable();
+                });
+            });
 
             $("refreshBtn").addEventListener("click", async () => {
                 $("refreshBtn").disabled = true;
                 try {
                     const csv = await api("/api/admin/export");
                     const records = parseExportCsv(String(csv));
+                    responseRecords = records;
                     const yes = records.filter(r => String(pick(r, ["attendance", "presence", "reponse"])).toLowerCase() === "yes").length;
                     const no = records.filter(r => String(pick(r, ["attendance", "presence", "reponse"])).toLowerCase() === "no").length;
                     $("rTotal").textContent = records.length;
                     $("rYes").textContent = yes;
                     $("rNo").textContent = no;
                     $("rPending").textContent = Math.max(0, records.length - yes - no);
-                    $("responseBody").innerHTML = records.map(r => {
-                        const attendance = pick(r, ["attendance", "presence", "reponse"]);
-                        return `<tr>
-            <td>${escapeHtml(pick(r, ["name", "full_name", "nom"]))}</td>
-            <td>${escapeHtml(pick(r, ["email", "courriel"]))}</td>
-            <td>${attendance === "yes" ? "Présent" : attendance === "no" ? "Absent" : "En attente"}</td>
 
-            <td>${isYes(pick(r, ["documentation", "wants_documentation"])) ? "Oui" : "Non"}</td>
-            <td>${isYes(pick(r, ["visite privee", "private_visit", "wants_private_visit"])) ? "Oui" : "Non"}</td>
-            <td>${escapeHtml(pick(r, ["cyberimpact_group", "group"]))}</td>
-        </tr>`;
-                    }).join("") || '<tr><td colspan="6" class="muted">Aucun contact trouvé.</td></tr>';
+
+                    renderResponseTable();
+
+
                     message("responseMessage", "Données actualisées : " + records.length + " contact(s).", "good");
                 } catch (err) {
                     message("responseMessage", err.message || "Impossible de récupérer les réponses.", "bad");
